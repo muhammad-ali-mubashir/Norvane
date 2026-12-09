@@ -1,0 +1,36 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { services } from '../../data/services';
+---
+<Base title="Services" description="Software development, AI automation, cloud and DevOps, cybersecurity and managed IT from Norvane, an Australian IT services company working with clients worldwide.">
+  <PageHero
+    eyebrow="Services"
+    title="Everything your business runs on, handled by one team"
+    lead="Each service stands on its own, and they work best together. One team owns the whole picture, so nothing falls between suppliers."
+    crumbs={[{ label: 'Services' }]}
+  />
+
+  {services.map((s, i) => (
+    <section class={`section ${i % 2 === 1 ? 'section--mist' : ''}`}>
+      <div class="wrap split">
+        <div>
+          <span class="icon-tri" aria-hidden="true" style="margin-bottom: 24px"></span>
+          <h2 class="h2" data-split>{s.name}</h2>
+          <p class="lead" style="margin-top: 20px">{s.intro}</p>
+          <div class="btn-row" style="margin-top: 32px">
+            <a class="btn btn--deep" href={`/services/${s.slug}/`}>Explore {s.name.toLowerCase()}</a>
+          </div>
+        </div>
+        <div data-fade>
+          <ul class="ticks">
+            {s.included.map((x) => <li><strong style="font-weight: 600">{x.title}.</strong> <span class="muted">{x.body}</span></li>)}
+          </ul>
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <CtaBand title="Not sure where to start?" lead="Most clients begin with a free consultation and a short assessment. We will tell you what to fix first, and what can wait." />
+</Base>
