@@ -32,6 +32,7 @@ export function initMotion() {
 
   if (!anim) {
     field?.settle(true);
+    gsap.set('[data-vane]', { rotation: 0 });
     return;
   }
 
@@ -73,7 +74,7 @@ export function initMotion() {
     gsap.fromTo(
       line,
       { scaleX: 0 },
-      { scaleX: 1, ease: 'none', scrollTrigger: { trigger: line.closest('.steps'), start: 'top 80%', end: 'bottom 55%', scrub: 0.6 } },
+      { scaleX: 1, ease: 'none', scrollTrigger: { trigger: line.closest('.steps-wrap'), start: 'top 80%', end: 'bottom 55%', scrub: 0.6 } },
     );
   });
 

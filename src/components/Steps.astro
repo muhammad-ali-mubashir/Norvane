@@ -1,0 +1,22 @@
+---
+// The four-step engagement process, shared by the home and approach pages.
+const steps = [
+  { title: 'Consult', time: 'Free, 30 minutes', body: 'A call with an engineer about what is slowing your team down. You leave with at least one practical next step.', vane: -128 },
+  { title: 'Assess', time: '1 to 2 weeks, fixed fee', body: 'We review your systems, costs and risks, then give you a written plan in priority order with a fixed price for each item.', vane: 74 },
+  { title: 'Deliver', time: 'Fixed-price phases', body: 'The engineers who did the assessment do the work, with a demo or progress report at least every two weeks.', vane: -22 },
+  { title: 'Support', time: 'Monthly, optional', body: 'We keep things running and improving, with a named engineer and a plain-English report each month.', vane: 0 },
+];
+---
+<div class="steps-wrap">
+<div class="steps-line" aria-hidden="true"><span data-steps-line></span></div>
+<ol class="steps">
+  {steps.map((s, i) => (
+    <li data-fade>
+      <span class="num"><i data-vane={s.vane} style={`transform: rotate(${s.vane}deg)`} aria-hidden="true"></i>Step {String(i + 1).padStart(2, '0')}</span>
+      <h3 class="h3">{s.title}</h3>
+      <p class="small mono muted" style="margin: 6px 0 12px">{s.time}</p>
+      <p class="muted">{s.body}</p>
+    </li>
+  ))}
+</ol>
+</div>
