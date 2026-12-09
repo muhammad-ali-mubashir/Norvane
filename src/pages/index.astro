@@ -1,53 +1,160 @@
 ---
 import Base from '../layouts/Base.astro';
-import Preloader from '../components/Preloader.astro';
-import Nav from '../components/Nav.astro';
-import Hero from '../components/Hero.astro';
-import Ticker from '../components/Ticker.astro';
-import Services from '../components/Services.astro';
-import Problem from '../components/Problem.astro';
-import Letter from '../components/Letter.astro';
-import Process from '../components/Process.astro';
-import Report from '../components/Report.astro';
-import WontDo from '../components/WontDo.astro';
-import Proof from '../components/Proof.astro';
-import People from '../components/People.astro';
-import Clients from '../components/Clients.astro';
-import Credentials from '../components/Credentials.astro';
-import Booking from '../components/Booking.astro';
-import Footer from '../components/Footer.astro';
+import Steps from '../components/Steps.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { services } from '../data/services';
+import { industries } from '../data/industries';
+
+const commitments = [
+  { title: 'A named engineer', body: 'Every client has one engineer who knows their systems and is accountable for them.' },
+  { title: 'Fixed prices before work starts', body: 'Every piece of work is scoped and priced in writing. Changes are agreed before they cost you anything.' },
+  { title: 'You own everything', body: 'Code, cloud accounts, passwords and documentation stay in your name from day one.' },
+  { title: 'Secure by default', body: 'Multi-factor sign-in, least-privilege access and tested backups are part of every engagement.' },
+  { title: 'Reporting in plain English', body: 'A one-page monthly report on what changed, what it cost and what we recommend next.' },
+  { title: 'No lock-in', body: 'Ongoing agreements run month to month with 30 days’ notice.' },
+];
+
+const faqs = [
+  { q: 'Do you work with clients outside Australia?', a: 'Yes. Norvane is based in Australia and works with clients worldwide. We agree meeting and support hours that suit your time zone, and all work is delivered remotely unless an on-site visit is needed.' },
+  { q: 'How much does a project cost?', a: 'It depends on scope, so we price each piece of work after a short assessment. You receive a written, fixed price before anything starts, and the consultation that comes first is free.' },
+  { q: 'How quickly can you start?', a: 'The free consultation can usually happen within the week. Assessments typically start within two weeks of your approval.' },
+  { q: 'Can you work alongside our existing IT team or developers?', a: 'Yes. We agree in writing who is responsible for what, and we are happy to take on a single project while your team handles the rest.' },
+];
 ---
 <Base>
-  <Preloader />
-  <Nav />
-  <Hero />
-  <Ticker />
-  <main>
-    <Services />
-    <Problem />
-    <Letter />
-    <Process />
-    <Report />
-    <WontDo />
-    <Proof />
-    <People />
-    <Clients />
-    <Credentials />
-    <Booking />
-  </main>
-  <Footer />
+  <section class="hero dark" data-hero>
+    <canvas data-field aria-hidden="true"></canvas>
+    <div class="wrap hero-inner">
+      <div class="hero-copy" data-hole>
+        <span class="eyebrow" data-hero-fade>Australian IT services company</span>
+        <h1 class="h-display" data-hero-title>One accountable team for your software, automation, cloud and security.</h1>
+        <p class="lead" data-hero-fade>Norvane builds software, automates operations with AI, runs cloud infrastructure and secures the systems behind growing businesses in Australia and around the world.</p>
+        <div class="btn-row" data-hero-fade>
+          <a class="btn btn--primary" href="/contact/">Book a consultation</a>
+          <a class="btn btn--ghost" href="/services/">Explore services</a>
+        </div>
+        <p class="hero-meta" data-hero-fade><span class="status-dot" data-status-dot></span><span data-status>We reply to every enquiry within one business day.</span></p>
+      </div>
+      <dl class="hero-facts" data-hero-fade>
+        <div><dt>Headquarters</dt><dd>Australia</dd></div>
+        <div><dt>Clients</dt><dd>Worldwide, across time zones</dd></div>
+        <div><dt>Response time</dt><dd>Within one business day</dd></div>
+        <div><dt>Agreements</dt><dd>Month to month, 30 days’ notice</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head section-head--row">
+        <div>
+          <span class="eyebrow">Services</span>
+          <h2 class="h2" data-split>Four disciplines, one team accountable for all of them</h2>
+        </div>
+        <a class="link-arrow" href="/services/">View all services</a>
+      </div>
+      <div class="grid g2">
+        {services.map((s) => (
+          <a class="card card-link" href={`/services/${s.slug}/`} data-fade>
+            <span class="icon-tri" aria-hidden="true"></span>
+            <h3 class="h3">{s.name}</h3>
+            <p class="muted">{s.short}</p>
+            <ul class="chips" aria-label="Typical tools">
+              {s.stack.slice(0, 4).map((t) => <li>{t}</li>)}
+            </ul>
+            <span class="link-arrow">Learn more<span class="sr-only"> about {s.name}</span></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--mist">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Why Norvane</span>
+        <h2 class="h2" data-split>Commitments written into every agreement</h2>
+        <p class="lead">Most IT problems are supplier problems: several vendors, several invoices and nobody accountable for the whole picture. These are the terms we work to.</p>
+      </div>
+      <div class="grid g3" style="row-gap: 48px">
+        {commitments.map((c) => (
+          <div class="feature" data-fade>
+            <h3 class="h4">{c.title}</h3>
+            <p class="muted">{c.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head section-head--row">
+        <div>
+          <span class="eyebrow">How we work</span>
+          <h2 class="h2" data-split>A clear path from first call to ongoing support</h2>
+        </div>
+        <a class="link-arrow" href="/approach/">Our approach</a>
+      </div>
+      <Steps />
+    </div>
+  </section>
+
+  <section class="section section--dark dark">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">Industries</span>
+        <h2 class="h2" data-split>Built for businesses that have outgrown ad hoc IT</h2>
+        <p class="lead" style="margin-top: 20px">We work with organisations of 10 to 250 people that need dependable systems without building a large internal IT department.</p>
+        <a class="btn btn--ghost" href="/industries/" style="margin-top: 36px">See industries we serve</a>
+      </div>
+      <ul class="ticks" data-fade>
+        {industries.map((i) => <li><strong style="font-weight: 600">{i.name}</strong><span class="muted" style="display: block; font-size: 15px">{i.help[0]}</span></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">Reporting</span>
+        <h2 class="h2" data-split>One page each month, written for decision-makers</h2>
+        <p class="lead" style="margin-top: 20px">Managed clients receive a monthly report prepared by their named engineer: what changed, what it cost and what we recommend next.</p>
+        <p class="small muted" style="margin-top: 16px">Example shown. Your report reflects your own systems and figures.</p>
+      </div>
+      <article class="report" data-fade aria-label="Example monthly report">
+        <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; margin-bottom: 24px">
+          <span class="h4">Monthly service report</span>
+          <span class="mono muted">Example client, 18 staff</span>
+        </div>
+        <dl>
+          <dt>Support</dt><dd>23 requests received and closed. Median first response 41 minutes.</dd>
+          <dt>Backups</dt><dd>3 of 3 scheduled restore tests passed. Longest restore 14 minutes.</dd>
+          <dt>Licences</dt><dd>4 unused Microsoft 365 licences removed, saving $88 per month.</dd>
+          <dt>Security</dt><dd>2 accounts still without multi-factor sign-in. Scheduled for completion this week.</dd>
+          <dt>Recommended</dt><dd>Replace the reception workstation, which is past its supported life.</dd>
+        </dl>
+      </article>
+    </div>
+  </section>
+
+  <section class="section section--mist">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">Questions</span>
+        <h2 class="h2" data-split>Frequently asked questions</h2>
+        <p class="lead" style="margin-top: 20px">Something else on your mind? <a href="/contact/">Ask us directly.</a></p>
+      </div>
+      <div class="faq">
+        {faqs.map((f) => (
+          <details>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
 </Base>
-
-<script>
-  import { initMotion } from '../scripts/motion';
-
-  // Split text only after the brand fonts load, so line breaks are measured correctly.
-  let started = false;
-  const start = () => {
-    if (started) return;
-    started = true;
-    initMotion();
-  };
-  document.fonts.ready.then(start);
-  window.setTimeout(start, 1500);
-</script>
