@@ -1,0 +1,99 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Steps from '../components/Steps.astro';
+import CtaBand from '../components/CtaBand.astro';
+
+const models = [
+  { name: 'Assessment', price: 'Fixed fee', body: 'A one to two week review of your systems, costs and risks, ending in a written plan with a fixed price for each recommendation.', cta: 'Request an assessment' },
+  { name: 'Project', price: 'Fixed price per phase', body: 'A defined piece of work, such as a migration, an automation or a new application, delivered in phases you approve one at a time.', cta: 'Scope a project', featured: true },
+  { name: 'Managed services', price: 'Monthly, per user', body: 'Ongoing support, security, backups and reporting for your team, with a named engineer and 30 days’ notice to leave.', cta: 'Get a quote' },
+  { name: 'Advisory', price: 'Monthly retainer', body: 'A senior engineer on call for technology decisions, vendor negotiations and board or investor questions.', cta: 'Talk to us' },
+];
+
+const principles = [
+  { title: 'Written scope, before work', body: 'Every engagement starts with a written scope, price and timeline. Nothing is billed that has not been agreed.' },
+  { title: 'A rhythm you can rely on', body: 'A short weekly update by email, a demo or progress review every two weeks, and a named contact who answers.' },
+  { title: 'Your accounts, your data', body: 'We work inside accounts you own, with access you can review and revoke. Nothing is held hostage when an engagement ends.' },
+  { title: 'Documented as we go', body: 'Runbooks, diagrams and passwords are kept in your systems so any competent team could pick up where we left off.' },
+];
+
+const security = [
+  'Mutual non-disclosure agreements available before any discussion of your systems',
+  'Personal information handled in line with the Australian Privacy Principles',
+  'Multi-factor sign-in and least-privilege access on every client system we touch',
+  'Client data stays in your own cloud tenancy and region wherever possible',
+  'Access removed and credentials rotated at the end of every engagement',
+];
+---
+<Base title="Approach" description="How Norvane works: a free consultation, a fixed-fee assessment, fixed-price delivery and optional managed support, with clear terms and no lock-in.">
+  <PageHero
+    eyebrow="Approach"
+    title="Clear scope, fixed prices and one accountable team"
+    lead="We keep engagements simple. You always know what we are doing, what it costs and who is responsible for it."
+    crumbs={[{ label: 'Approach' }]}
+  />
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Process</span>
+        <h2 class="h2" data-split>Four steps, the same for every client</h2>
+      </div>
+      <Steps />
+    </div>
+  </section>
+
+  <section class="section section--mist">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Engagement models</span>
+        <h2 class="h2" data-split>Ways to work with us</h2>
+        <p class="lead">Start with whichever fits. Many clients begin with an assessment, deliver a project, then move to managed services.</p>
+      </div>
+      <div class="grid g4">
+        {models.map((m) => (
+          <div class={`card model ${m.featured ? 'model--featured' : ''}`} data-fade>
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap">
+              <h3 class="h3" style="font-size: 22px">{m.name}</h3>
+              {m.featured && <span class="tag">Most common</span>}
+            </div>
+            <p class="muted">{m.body}</p>
+            <p class="price">{m.price}</p>
+            <a class={`btn ${m.featured ? 'btn--deep' : 'btn--outline'} btn--sm`} href="/contact/">{m.cta}</a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Ways of working</span>
+        <h2 class="h2" data-split>Principles we hold ourselves to</h2>
+      </div>
+      <div class="grid g2" style="row-gap: 48px">
+        {principles.map((p) => (
+          <div class="feature" data-fade>
+            <h3 class="h4">{p.title}</h3>
+            <p class="muted">{p.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--dark dark">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">Security and confidentiality</span>
+        <h2 class="h2" data-split>Handled with the care your data deserves</h2>
+        <p class="lead" style="margin-top: 20px">We are trusted with access to the systems that run your business. These safeguards apply to every engagement.</p>
+      </div>
+      <ul class="ticks" data-fade>{security.map((s) => <li>{s}</li>)}</ul>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
