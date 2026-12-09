@@ -37,11 +37,11 @@ export function initMotion() {
   }
 
   // Page title rises out of a mask, supporting lines follow.
-  const intro = gsap.timeline({ delay: 0.1 });
+  const intro = gsap.timeline();
   const title = root.querySelector<HTMLElement>('[data-hero-title]');
   if (title) {
     const split = SplitText.create(title, { type: 'lines', mask: 'lines' });
-    intro.from(split.lines, { yPercent: 110, duration: 1.05, ease: 'expo.out', stagger: 0.08 });
+    intro.from(split.lines, { yPercent: 110, duration: 0.9, ease: 'expo.out', stagger: 0.07 });
   }
   const heroFades = root.querySelectorAll('[data-hero-fade]');
   if (heroFades.length) {
