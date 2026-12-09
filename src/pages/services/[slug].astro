@@ -1,0 +1,116 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { services, type Service } from '../../data/services';
+
+export function getStaticPaths() {
+  return services.map((s) => ({ params: { slug: s.slug }, props: { service: s } }));
+}
+
+const { service: s } = Astro.props as { service: Service };
+const others = services.filter((o) => o.slug !== s.slug);
+---
+<Base title={s.name} description={`${s.headline} ${s.short}`}>
+  <PageHero eyebrow={s.name} title={s.headline} lead={s.intro} crumbs={[{ label: 'Services', href: '/services/' }, { label: s.name }]}>
+    <div class="btn-row" data-hero-fade style="margin-top: 36px">
+      <a class="btn btn--primary" href={`/contact/?service=${s.slug}`}>Discuss your project</a>
+      <a class="btn btn--ghost" href="#included">What is included</a>
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Outcomes</span>
+        <h2 class="h2" data-split>What changes for your business</h2>
+      </div>
+      <div class="grid g3">
+        {s.outcomes.map((o) => (
+          <div class="feature" data-fade>
+            <h3 class="h4">{o.title}</h3>
+            <p class="muted">{o.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--mist" id="included">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Scope</span>
+        <h2 class="h2" data-split>What is included</h2>
+      </div>
+      <div class="grid g3">
+        {s.included.map((x) => (
+          <div class="card" data-fade>
+            <span class="icon-tri" aria-hidden="true" style="width: 16px; height: 16px; margin-bottom: 18px"></span>
+            <h3 class="h4" style="margin-bottom: 8px">{x.title}</h3>
+            <p class="muted">{x.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">Engagement</span>
+        <h2 class="h2" data-split>How an engagement runs</h2>
+        <p class="lead" style="margin-top: 20px">Every engagement is scoped and priced in writing before work begins. You approve each phase.</p>
+      </div>
+      <div class="stack-m" data-fade>
+        <dl class="kv">
+          {s.engagement.map((e) => <div><dt>{e.label}</dt><dd>{e.value}</dd></div>)}
+        </dl>
+        <div>
+          <h3 class="h4" style="margin-bottom: 14px">Deliverables</h3>
+          <ul class="ticks">{s.deliverables.map((d) => <li>{d}</li>)}</ul>
+        </div>
+        <div>
+          <h3 class="h4" style="margin-bottom: 14px">Tools and platforms we work with</h3>
+          <ul class="chips">{s.stack.map((t) => <li>{t}</li>)}</ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--mist">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">Questions</span>
+        <h2 class="h2" data-split>Common questions</h2>
+      </div>
+      <div class="faq">
+        {s.faqs.map((f) => (
+          <details>
+            <summary>{f.q}</summary>
+            <p>{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Related services</span>
+        <h2 class="h2" data-split>Often delivered together</h2>
+      </div>
+      <div class="grid g3">
+        {others.map((o) => (
+          <a class="card card-link" href={`/services/${o.slug}/`} data-fade>
+            <h3 class="h4">{o.name}</h3>
+            <p class="muted">{o.short}</p>
+            <span class="link-arrow">Learn more<span class="sr-only"> about {o.name}</span></span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
