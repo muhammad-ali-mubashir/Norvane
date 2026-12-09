@@ -1,0 +1,64 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { site } from '../config';
+
+const offers = [
+  { title: 'Real ownership', body: 'Each engineer is the named contact for their clients and sees the impact of their work directly.' },
+  { title: 'Flexible, remote-first work', body: 'We work across time zones and judge work by its results, not by hours online.' },
+  { title: 'Breadth', body: 'Software, automation, cloud and security in one team, so you learn across the whole stack.' },
+  { title: 'Learning time', body: 'Paid time for certifications and courses that are relevant to client work.' },
+];
+
+const looking = [
+  'Software engineers (TypeScript, Python)',
+  'AI and automation engineers',
+  'Cloud and DevOps engineers',
+  'Security and systems engineers',
+];
+---
+<Base title="Careers" description="Careers at Norvane. We hire engineers who take ownership, explain things plainly and like solving practical problems for growing businesses.">
+  <PageHero
+    eyebrow="Careers"
+    title="Join a small team that owns its work"
+    lead="We hire engineers who take responsibility for outcomes, explain things plainly and enjoy solving practical problems for real businesses."
+    crumbs={[{ label: 'Careers' }]}
+  />
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Working at Norvane</span>
+        <h2 class="h2" data-split>What you can expect</h2>
+      </div>
+      <div class="grid g4" style="row-gap: 40px">
+        {offers.map((o) => (
+          <div class="feature" data-fade>
+            <h3 class="h4">{o.title}</h3>
+            <p class="muted">{o.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--mist">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">Open roles</span>
+        <h2 class="h2" data-split>Current openings</h2>
+      </div>
+      <div class="stack-m" data-fade>
+        <div class="card">
+          <h3 class="h4" style="margin-bottom: 8px">No advertised roles at the moment</h3>
+          <p class="muted">We are always glad to hear from strong engineers in these areas, and we keep applications on file for future roles.</p>
+          <ul class="ticks" style="margin-top: 20px">{looking.map((l) => <li>{l}</li>)}</ul>
+        </div>
+        <div>
+          <h3 class="h4" style="margin-bottom: 10px">How to apply</h3>
+          <p class="muted">Email your CV and a short note about a problem you solved that you are proud of to <a href={`mailto:${site.careersEmail}?subject=General%20application`}>{site.careersEmail}</a>. We reply to every application.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
