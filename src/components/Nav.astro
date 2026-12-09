@@ -98,6 +98,8 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
       const open = toggle.getAttribute('aria-expanded') !== 'true';
       toggle.setAttribute('aria-expanded', String(open));
       toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      // The utility bar sits above the header, so start the panel at the header's real bottom edge.
+      if (open && header) panel.style.top = `${header.getBoundingClientRect().bottom}px`;
       panel.classList.toggle('is-open', open);
       document.documentElement.style.overflow = open ? 'hidden' : '';
     });
