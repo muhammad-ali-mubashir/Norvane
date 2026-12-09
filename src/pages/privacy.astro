@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { site } from '../config';
+const updated = '9 December 2026';
+---
+<Base title="Privacy policy" description="How Norvane collects, uses, stores and discloses personal information.">
+  <PageHero eyebrow="Legal" title="Privacy policy" lead={`Last updated ${updated}.`} crumbs={[{ label: 'Privacy policy' }]} />
+
+  <section class="section">
+    <div class="wrap">
+      <div class="prose">
+        <p>{site.legalName} (“Norvane”, “we”, “us”) respects your privacy. This policy explains how we collect, use, store and disclose personal information, and how you can access or correct it. We handle personal information in line with the <em>Privacy Act 1988</em> (Cth) and the Australian Privacy Principles, and, where they apply to you, the privacy laws of the country you are in.</p>
+
+        <h2>Information we collect</h2>
+        <p>We collect personal information that you give us directly, including when you complete our contact form, email or call us, or become a client. This usually includes your name, work email address, phone number, company name, role and the details of your enquiry.</p>
+        <p>When you visit this website, our hosting provider may record standard technical information such as your IP address, browser type and the pages you request, for security and performance purposes. This website does not use advertising or tracking cookies.</p>
+        <p>When we provide services, we may have access to personal information held in your systems. We handle that information only on your instructions and as set out in our agreement with you.</p>
+
+        <h2>How we use personal information</h2>
+        <ul>
+          <li>To respond to your enquiry and arrange a consultation</li>
+          <li>To prepare proposals and provide the services you engage us for</li>
+          <li>To manage our relationship with you, including invoicing and support</li>
+          <li>To meet our legal, accounting and regulatory obligations</li>
+        </ul>
+        <p>We do not sell personal information, and we do not use it for direct marketing without your consent. You can opt out of any marketing message at any time.</p>
+
+        <h2>Disclosure</h2>
+        <p>We disclose personal information only to service providers who help us run our business, such as email, hosting, accounting and form-handling providers, and only as needed for them to provide their service. Some of these providers may store information outside Australia, including in the United States and the European Union. We take reasonable steps to ensure they protect it to a standard consistent with the Australian Privacy Principles.</p>
+        <p>We may also disclose information where required or authorised by law.</p>
+
+        <h2>Security and retention</h2>
+        <p>We protect personal information with access controls, multi-factor authentication and encryption where appropriate. We keep it only for as long as we need it for the purposes above or as required by law, then delete or de-identify it.</p>
+
+        <h2>Access and correction</h2>
+        <p>You can ask to access or correct the personal information we hold about you by emailing <a href={`mailto:${site.privacyEmail}`}>{site.privacyEmail}</a>. We will respond within 30 days.</p>
+
+        <h2>Complaints</h2>
+        <p>If you have a concern about how we have handled your personal information, please contact us first at <a href={`mailto:${site.privacyEmail}`}>{site.privacyEmail}</a>. If you are not satisfied with our response, you can contact the Office of the Australian Information Commissioner at <a href="https://www.oaic.gov.au" rel="noopener">oaic.gov.au</a>.</p>
+
+        <h2>Changes to this policy</h2>
+        <p>We may update this policy from time to time. The current version is always available on this page, with the date it was last updated.</p>
+      </div>
+    </div>
+  </section>
+</Base>
