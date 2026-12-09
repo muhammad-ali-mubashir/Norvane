@@ -1,0 +1,72 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site, office } from '../config';
+
+const values = [
+  { title: 'Accountability', body: 'One team answers for the outcome. If something is our responsibility, we say so and fix it.' },
+  { title: 'Plain language', body: 'We explain technology in terms of cost, risk and time, so decisions can be made by the people who run the business.' },
+  { title: 'Craft', body: 'Work is documented, tested and built to be maintained by someone other than us.' },
+  { title: 'Restraint', body: 'We recommend the simplest thing that solves the problem, and we will tell you when you do not need us.' },
+];
+---
+<Base title="About" description="Norvane is an Australian IT services company. One accountable team for software, AI automation, cloud and security, working with clients worldwide.">
+  <PageHero
+    eyebrow="About Norvane"
+    title="IT services with a clear bearing"
+    lead="Norvane was founded to give growing businesses one accountable partner for the technology they depend on."
+    crumbs={[{ label: 'About' }]}
+  />
+
+  <section class="section">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">Our story</span>
+        <h2 class="h2" data-split>Why we exist</h2>
+      </div>
+      <div class="stack-m" data-fade>
+        <p class="lead" style="color: var(--abyss)">Most businesses buy technology in pieces: a software developer here, a cloud reseller there, a security tool on top. Each supplier does their part, and nobody owns the whole picture.</p>
+        <p class="muted">Norvane brings software, automation, cloud and security under one team. The engineers who assess your systems are the ones who do the work and the ones who answer when something needs attention.</p>
+        <p class="muted">The name comes from <em>north</em> and <em>vane</em>, the part of a weathervane that shows which way things are pointing. Our job is to bring systems that pull in different directions into line, and keep them there.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--mist">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Values</span>
+        <h2 class="h2" data-split>How we work</h2>
+      </div>
+      <div class="grid g4" style="row-gap: 40px">
+        {values.map((v) => (
+          <div class="feature" data-fade>
+            <h3 class="h4">{v.title}</h3>
+            <p class="muted">{v.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">Company details</span>
+        <h2 class="h2" data-split>At a glance</h2>
+      </div>
+      <dl class="kv" data-fade>
+        <div><dt>Registered name</dt><dd>{site.legalName}</dd></div>
+        {site.abn && <div><dt>ABN</dt><dd>{site.abn}</dd></div>}
+        <div><dt>Headquarters</dt><dd>{site.address || site.country}</dd></div>
+        <div><dt>Clients</dt><dd>Australia and worldwide</dd></div>
+        <div><dt>Business hours</dt><dd>Monday to Friday, {office.opens} to {office.closes} {office.zoneLabel}</dd></div>
+        <div><dt>Services</dt><dd>Software development, AI automation, cloud and DevOps, cybersecurity and managed IT</dd></div>
+        <div><dt>Contact</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
