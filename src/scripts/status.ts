@@ -2,7 +2,7 @@ import { office } from '../config';
 
 /**
  * Live office status, worked out in the office's own time zone:
- * "It is 8:04 pm in Sydney. We are back at 8:30 am tomorrow."
+ * "Our office is closed (8:04 pm Sydney time). We reply from 9:00 am tomorrow."
  */
 const toMinutes = (hhmm: string) => {
   const [h, m] = hhmm.split(':').map((n) => parseInt(n, 10));
@@ -42,13 +42,13 @@ export function startStatus(root: HTMLElement): () => void {
 
     let text: string;
     if (isOpen) {
-      text = `It is ${to12h(now)} in ${office.city}. The phones are on, and an engineer will reply today.`;
+      text = `Our team is online now (${to12h(now)} ${office.zoneLabel}). Enquiries are answered today.`;
     } else {
       let back: string;
-      if (weekday && now < openM) back = `at ${to12h(openM)} this morning`;
-      else if (day === 'Fri' || day === 'Sat' || day === 'Sun') back = `on Monday at ${to12h(openM)}`;
-      else back = `at ${to12h(openM)} tomorrow`;
-      text = `It is ${to12h(now)} in ${office.city}. We are back ${back}. Email still reaches a person.`;
+      if (weekday && now < openM) back = `${to12h(openM)} this morning`;
+      else if (day === 'Fri' || day === 'Sat' || day === 'Sun') back = `${to12h(openM)} on Monday`;
+      else back = `${to12h(openM)} tomorrow`;
+      text = `Our office is closed (${to12h(now)} ${office.zoneLabel}). We reply from ${back}.`;
     }
 
     lines.forEach((el) => (el.textContent = text));

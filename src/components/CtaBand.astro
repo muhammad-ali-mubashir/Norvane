@@ -1,0 +1,24 @@
+---
+interface Props {
+  title?: string;
+  lead?: string;
+}
+const {
+  title = 'Start with a free 30-minute consultation',
+  lead = 'Tell us what is slowing your team down. An engineer will reply within one business day, and you will leave the call with at least one practical next step.',
+} = Astro.props;
+---
+<section class="section--tight">
+  <div class="wrap">
+    <div class="cta-band dark" data-fade>
+      <div>
+        <h2 class="h2">{title}</h2>
+        <p class="lead">{lead}</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="/contact/">Book a consultation</a>
+        <a class="btn btn--ghost" href="/services/">Explore services</a>
+      </div>
+    </div>
+  </div>
+</section>
