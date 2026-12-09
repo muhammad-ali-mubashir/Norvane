@@ -1,12 +1,13 @@
 ---
-// Norvane horizontal lockup, reversed for dark grounds: Paper ink wedge and wordmark, Ochre tip.
+// Norvane horizontal lockup. "reversed" for dark grounds, "ink" for light. The tip is always Ochre.
 interface Props {
   width?: number;
+  tone?: 'reversed' | 'ink';
 }
-const { width = 140 } = Astro.props;
+const { width = 140, tone = 'reversed' } = Astro.props;
 const height = Math.round((width * 67.2) / 484.1);
 ---
-<svg viewBox="0 0 484.1 67.2" width={width} height={height} role="img" aria-label="Norvane">
+<svg viewBox="0 0 484.1 67.2" width={width} height={height} role="img" aria-label="Norvane" class={tone === 'ink' ? 'logo--ink' : undefined}>
   <g transform="translate(-9.16 -1.53) scale(0.7636)">
     <path d="M12 2V90H68Z" class="logo-ink"></path>
     <path d="M40 2H96V90Z" class="logo-tip"></path>

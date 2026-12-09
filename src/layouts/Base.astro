@@ -1,27 +1,43 @@
 ---
 import '../styles/tokens.css';
 import '../styles/global.css';
+import Nav from '../components/Nav.astro';
+import Footer from '../components/Footer.astro';
 import { site } from '../config';
 
 interface Props {
   title?: string;
   description?: string;
 }
-const { title = `${site.name}: ${site.tagline}`, description = site.description } = Astro.props;
+const { title, description = site.description } = Astro.props;
+const fullTitle = title ? `${title} | ${site.name}` : `${site.name}: ${site.tagline}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+
+const org = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: site.legalName,
+  url: site.url,
+  email: site.email,
+  ...(site.phone ? { telephone: site.phone } : {}),
+  address: { '@type': 'PostalAddress', addressCountry: 'AU', ...(site.address ? { streetAddress: site.address } : {}) },
+  areaServed: 'Worldwide',
+};
 ---
 <!doctype html>
 <html lang="en-AU">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
+    <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap.xml" />
     <meta name="theme-color" content="#071E26" />
     <meta property="og:type" content="website" />
-    <meta property="og:title" content={title} />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta name="twitter:card" content="summary" />
@@ -29,12 +45,26 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap"
     />
+    <script type="application/ld+json" set:html={JSON.stringify(org)} />
   </head>
   <body>
-    <div class="nv">
+    <Nav />
+    <main id="main">
       <slot />
-    </div>
+    </main>
+    <Footer />
+    <script>
+      import { initMotion } from '../scripts/motion';
+      let started = false;
+      const start = () => {
+        if (started) return;
+        started = true;
+        initMotion();
+      };
+      document.fonts.ready.then(start);
+      window.setTimeout(start, 1500);
+    </script>
   </body>
 </html>

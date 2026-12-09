@@ -1,17 +1,102 @@
 ---
 import Logo from './Logo.astro';
+import { site, nav } from '../config';
+import { services } from '../data/services';
+
+const path = Astro.url.pathname;
+const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
 ---
-<header data-nav="1" class="dark" style="position: fixed; top: 0; left: 0; right: 0; z-index: 50; color: oklch(98% 0.003 197.1)">
-<div data-nav-bg="1" style="position: absolute; inset: 0; background: oklch(22.1% 0.033 223.9); opacity: 0; border-bottom: 1px solid oklch(98% 0.003 197.1 / 0.1)"></div>
-<nav class="wrap" aria-label="Main" style="position: relative; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 16px; padding-bottom: 16px">
-<a href="#top" aria-label="Norvane home" style="display: inline-flex; padding: 8px 0">
-<Logo width={140} />
-</a>
-<div style="display: flex; align-items: center; gap: 32px">
-<a class="navlink hide-sm" href="#process">How it works</a>
-<a class="navlink hide-sm" href="#report">The monthly report</a>
-<a class="navlink hide-sm" href="#people">People</a>
-<a class="btn btn-ochre" href="#book" style="min-height: 44px; padding: 10px 20px; font-size: 14px">Book a call</a>
+<div class="utility">
+  <div class="wrap">
+    <span class="tagline">Australian IT services for clients worldwide</span>
+    <div class="utility-right">
+      <a href={`mailto:${site.email}`}>{site.email}</a>
+      {site.phone && <a class="hide-sm" href={`tel:${site.phone.replace(/\s/g, '')}`}>{site.phone}</a>}
+      <a class="hide-sm" href="/contact/">Support</a>
+    </div>
+  </div>
 </div>
-</nav>
+<header class="site-header dark" data-header>
+  <a class="skip" href="#main">Skip to content</a>
+  <nav class="wrap nav" aria-label="Main">
+    <a class="nav-brand" href="/" aria-label="Norvane home"><Logo width={138} /></a>
+    <ul class="nav-links">
+      <li>
+        <button class="nav-link" type="button" aria-expanded="false" aria-controls="menu-services" data-menu-button aria-current={isCurrent('/services/') ? 'page' : undefined}>
+          Services <span class="chev" aria-hidden="true"></span>
+        </button>
+        <div class="menu" id="menu-services" data-menu>
+          {services.map((s) => (
+            <a href={`/services/${s.slug}/`}>
+              <strong>{s.name}</strong>
+              <span>{s.short}</span>
+            </a>
+          ))}
+          <a class="menu-all" href="/services/">All services</a>
+        </div>
+      </li>
+      {nav.slice(1).map((item) => (
+        <li><a class="nav-link" href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>{item.label}</a></li>
+      ))}
+    </ul>
+    <div class="nav-actions">
+      <a class="btn btn--primary btn--sm" href="/contact/">Book a consultation</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="mobile-panel" aria-label="Open menu" data-nav-toggle><span></span></button>
+    </div>
+  </nav>
+  <div class="mobile-panel" id="mobile-panel" data-mobile-panel>
+    <ul>
+      <li><a href="/services/">Services</a></li>
+      {services.map((s) => <li class="sub"><a href={`/services/${s.slug}/`}>{s.name}</a></li>)}
+      {nav.slice(1).map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+      <li><a href="/contact/">Contact</a></li>
+    </ul>
+    <a class="btn btn--primary" href="/contact/">Book a consultation</a>
+  </div>
 </header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-header]');
+  const button = document.querySelector<HTMLButtonElement>('[data-menu-button]');
+  const menu = document.querySelector<HTMLElement>('[data-menu]');
+  const toggle = document.querySelector<HTMLButtonElement>('[data-nav-toggle]');
+  const panel = document.querySelector<HTMLElement>('[data-mobile-panel]');
+
+  const setMenu = (open: boolean) => {
+    if (!button || !menu) return;
+    button.setAttribute('aria-expanded', String(open));
+    menu.classList.toggle('is-open', open);
+  };
+
+  if (button && menu) {
+    const item = button.parentElement!;
+    button.addEventListener('click', () => setMenu(button.getAttribute('aria-expanded') !== 'true'));
+    item.addEventListener('mouseenter', () => window.matchMedia('(hover: hover)').matches && setMenu(true));
+    item.addEventListener('mouseleave', () => window.matchMedia('(hover: hover)').matches && setMenu(false));
+    item.addEventListener('focusout', (e) => {
+      if (!item.contains(e.relatedTarget as Node)) setMenu(false);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') {
+        setMenu(false);
+        button.focus();
+      }
+    });
+  }
+
+  if (toggle && panel) {
+    toggle.addEventListener('click', () => {
+      const open = toggle.getAttribute('aria-expanded') !== 'true';
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      panel.classList.toggle('is-open', open);
+      document.documentElement.style.overflow = open ? 'hidden' : '';
+    });
+  }
+
+  if (header) {
+    const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 8);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+</script>
