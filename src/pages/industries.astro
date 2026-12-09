@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { industries } from '../data/industries';
+---
+<Base title="Industries" description="Norvane works with professional services, travel and hospitality, healthcare, retail, logistics, education and not-for-profit organisations in Australia and worldwide.">
+  <PageHero
+    eyebrow="Industries"
+    title="Practical technology for the way your sector works"
+    lead="Every industry has its own systems, regulations and busy seasons. We learn yours before we recommend anything."
+    crumbs={[{ label: 'Industries' }]}
+  />
+
+  <section class="section">
+    <div class="wrap">
+      <div class="grid g2" style="gap: 32px">
+        {industries.map((ind) => (
+          <article class="card" data-fade>
+            <h2 class="h3" style="margin-bottom: 12px">{ind.name}</h2>
+            <p class="muted" style="margin-bottom: 20px">{ind.problems}</p>
+            <h3 class="small" style="font-family: inherit; font-weight: 600; margin-bottom: 4px">How we help</h3>
+            <ul class="ticks">{ind.help.map((h) => <li>{h}</li>)}</ul>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--mist">
+    <div class="wrap split">
+      <div>
+        <span class="eyebrow">Size and location</span>
+        <h2 class="h2" data-split>Who we work best with</h2>
+      </div>
+      <div class="stack-m" data-fade>
+        <p class="lead">Organisations of roughly 10 to 250 people that depend on their systems every day but do not want to build a large internal IT department.</p>
+        <p class="muted">We are based in Australia and work with clients worldwide. Meetings, support hours and reporting are arranged around your time zone, and most work is delivered remotely.</p>
+        <p class="muted">Your sector is not listed? The underlying problems are usually the same. <a href="/contact/">Tell us about your business.</a></p>
+      </div>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
