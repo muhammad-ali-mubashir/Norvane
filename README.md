@@ -5,6 +5,7 @@ The website for Norvane, an Australian IT services company. Built with [Astro](h
 ## Run it locally
 
 ```sh
+nvm use      # Node 22, from .nvmrc
 npm install
 npm run dev       # http://localhost:4321
 npm run build     # writes the static site to dist/
@@ -31,6 +32,7 @@ npm run preview   # serves dist/ locally
 - `src/styles/`: brand tokens (`tokens.css`) and the component styles (`global.css`)
 - `src/components/`: nav, footer, page hero, process steps, CTA band, logo
 - `src/scripts/`: motion, the hero's bearing field canvas, and the live office status
+- `public/`: favicon, app icons, web manifest, robots.txt, security.txt and the Hostinger .htaccess
 - `docs/email-setup.md`: setting up company email on Hostinger
 
 ## Branches and environments
